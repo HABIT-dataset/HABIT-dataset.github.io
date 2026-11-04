@@ -300,6 +300,12 @@
   .fyax{position:absolute;left:0;top:0;height:190px;display:flex;align-items:center;justify-content:center;width:18px;}
   .fyax span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap;}
   @media(max-width:820px){.fail-grid{grid-template-columns:1fr;gap:22px;}}
+  /* co-training charts (3 bars per group) */
+  .vbar.co{background:var(--super);}
+  .co-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .co-grid .fchart .vcol{gap:6px;}
+  .co-grid .fchart .vchart{margin-top:16px;}
+  @media(max-width:820px){.co-grid{grid-template-columns:1fr;gap:22px;}}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
 
   .takeaway{background:var(--accent-soft);border:1px solid #d5ddfb;border-radius:var(--radius);padding:20px 24px;margin-top:26px;font-size:15.5px;color:var(--ink);}
@@ -713,6 +719,23 @@
     <div class="takeaway" style="background:var(--super-soft);border-color:#bfe6d2;">
       On Waste Sorting, mid-training with just <b>50 demonstrations matches direct fine-tuning at 200</b>. On Shelf Cleaning, direct fine-tuning never exceeds 45% even at 200 demos, while mid-training <b>reaches 60% with only 100 demonstrations</b>.
     </div>
+
+    <h3 class="block-title">An additional axis, not a replacement</h3>
+    <p class="sec-lead" style="max-width:900px">HABIT complements existing robot-only demonstrations. Co-training &pi;<sub>0.5</sub> on both sources yields the best policy performance in every setting, whether or not a human is present at test time.</p>
+    <p class="wf-hint">&pi;<sub>0.5</sub>, 20 trials per setting. Higher is better.</p>
+    <div class="co-grid">
+      <div class="fchart" id="coWaste"></div>
+      <div class="fchart" id="coFood"></div>
+    </div>
+    <div class="legend" style="margin-top:16px;">
+      <span><i style="background:var(--ro)"></i>Robot-only</span>
+      <span><i style="background:var(--accent)"></i>HABIT</span>
+      <span><i style="background:var(--super)"></i>Robot-only + HABIT</span>
+    </div>
+    <p class="wf-hint" style="margin:10px 0 0;">N/A: on Food Storage, the HABIT-only policy waits for the human's gesture, so success is not measurable without a human.</p>
+    <div class="takeaway" style="background:var(--super-soft);border-color:#bfe6d2;">
+      Co-training <b>outperforms both single-source policies when a human is present</b>. <b>Without a human, it still matches or improves on robot-only data</b>. The two sources are complementary: human presence is an important new axis of data diversity on top of existing robot-only data.
+    </div>
   </div>
 </section>
 
@@ -833,6 +856,31 @@ function makeFailChart(cfg){
   barCharts.push({plot, apply});
 }
 FAILROLE.forEach(makeFailChart);
+
+// ---- co-training charts (Robot-only / HABIT / Robot-only + HABIT, with vs. without human) ----
+const COTRAIN = [
+  {id:'coWaste', task:'Waste Sorting', role:'cowork', w:{ro:40,h:65,co:80},  wo:{ro:100,h:75,co:100}},
+  {id:'coFood',  task:'Food Storage',  role:'super',  w:{ro:50,h:70,co:95},  wo:{ro:50,h:null,co:75}},
+];
+function makeCoChart(cfg){
+  const host=document.getElementById(cfg.id); if(!host) return;
+  let grid=''; [0,20,40,60,80,100].forEach(v=>grid+='<div class="gl" style="bottom:'+v+'%"><span>'+v+'</span></div>');
+  const one=(v,cls)=> v===null
+      ? '<div class="vbar na"><span class="vval">N/A</span></div>'
+      : '<div class="vbar '+cls+'" data-h="'+v+'"><span class="vval">'+v+'%</span></div>';
+  const grp=d=> '<div class="vcol">'+one(d.ro,'ro')+one(d.h,'habit')+one(d.co,'co')+'</div>';
+  host.innerHTML =
+    '<div class="fh">'+cfg.task+' <span class="frole '+cfg.role+'">('+ROLE_NAME[cfg.role]+')</span></div>'
+    +'<div class="vchart"><div class="fyax"><span>Success rate (%)</span></div>'
+    +'<div class="vgrid">'+grid+'</div>'
+    +'<div class="vplot">'+grp(cfg.w)+grp(cfg.wo)+'</div></div>'
+    +'<div class="vx"><div>With human</div><div>Without human</div></div>';
+  const plot=host.querySelector('.vplot');
+  const apply=()=>requestAnimationFrame(()=>plot.querySelectorAll('.vbar').forEach(b=>{ if(!b.classList.contains('na')) b.style.height=b.dataset.h+'%'; }));
+  apply();
+  barCharts.push({plot, apply});
+}
+COTRAIN.forEach(makeCoChart);
 
 // ---- sample-efficiency line charts ----
 const SAMPLE = {
