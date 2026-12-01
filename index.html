@@ -65,11 +65,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;width:10
 .rolebar{display:inline-flex;gap:10px;margin-bottom:18px}
 .rolebar i{width:54px;height:5px;border-radius:9px}
 .hero .sub{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:clamp(20px,2.6vw,32px);color:var(--soft);margin:0 auto}
-.authors{margin-top:30px;font-size:16.5px;color:var(--ink);line-height:1.9}
+.authors{margin-top:30px;font-size:clamp(16.5px,1.5vw,20px);color:var(--ink);line-height:1.8}
 .authors a{border-bottom:1px solid transparent;transition:border-color .2s}
 .authors a:hover{border-color:var(--ink)}
 .authors sup,.affils sup{font-size:.62em;color:var(--faint);margin-left:1px}
-.affils{color:var(--faint);font-size:15px;margin-top:4px}
+.affils{color:var(--soft);font-size:clamp(15px,1.3vw,18px);margin-top:6px}
 .affils a:hover{color:var(--ink)}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:99px;background:var(--ink);color:#fff;transition:transform .2s var(--ease),box-shadow .2s}
@@ -224,7 +224,7 @@ section{padding:96px 0}
 .react .txt p{font-size:16.5px;color:var(--soft)}
 .react .txt p+p{margin-top:16px}
 .react .txt strong{color:var(--ink);font-weight:600}
-.react .txt .quote{margin-top:24px;padding:2px 0 2px 20px;border-left:3px solid var(--acc);font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:var(--ink)}
+.react .txt .quote{margin-top:24px;padding:2px 0 2px 20px;border-left:3px solid var(--acc);font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:23px;line-height:1.45;color:var(--ink)}
 .figcap b{color:var(--soft)}
 @media(max-width:860px){.react{grid-template-columns:1fr}.react figure{order:-1}}
 .takeaway{margin-top:16px;padding:18px 22px;border-radius:16px;background:var(--acc-soft);font-size:15px;color:var(--ink)}
@@ -380,7 +380,7 @@ footer a{color:var(--soft);font-weight:600}
   <div class="wrap">
     <span class="eyebrow rv">Overview</span>
     <h2 class="hl rv"><em class="s">A human</em> in every episode</h2>
-    <p class="lead wide rv">Existing robot manipulation datasets are collected in human-absent settings, so policies trained on them can perform a task in isolation but fail to act appropriately when a person is present.<br>HABIT closes this gap, with the goal of robot policies that can work alongside people.</p>
+    <p class="lead wide rv">Existing robot manipulation datasets are collected in human-absent settings, so policies trained on them can perform a task in isolation but fail to act appropriately when a person is present. HABIT closes this gap, with the goal of robot policies that can work alongside people.</p>
     <div class="setup">
       <figure class="setup-fig card rv">
         <div class="figwrap">
@@ -585,7 +585,7 @@ footer a{color:var(--soft);font-weight:600}
     <h3 class="sub-hl rv">Takeaways</h3>
     <div class="takes" style="margin-top:32px">
       <div class="take card rv"><div class="n">1</div><p>Human presence is an important axis of data diversity that current robot datasets are missing.</p></div>
-      <div class="take card rv" style="--d:.1s"><div class="n">2</div><p>Simply adding a human to the scene is not enough. Collecting learnable interaction data requires careful design.</p></div>
+      <div class="take card rv" style="--d:.1s"><div class="n">2</div><p>Learnable interaction data requires careful design, not just adding a human to the scene.</p></div>
     </div>
   </div>
 </section>
